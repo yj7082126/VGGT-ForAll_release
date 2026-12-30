@@ -1,0 +1,86 @@
+from .parser import DataParser, LmdbAssetReader, LmdbAssetWriter, LmdbRef
+from .dataset import (
+    load_and_preprocess_frame_refs,
+    lookup_pose,
+    pose_enc_from_gt,
+    relative_extrinsics_to_first,
+    resize_depth_sequence_from_frame_infos,
+    resize_intrinsics_from_frame_infos,
+    scenefun3d_camera_to_world_to_extrinsics,
+)
+from .affordance_dataset import (
+    SceneFun3DAffordanceDataset,
+    audit_functional_annotations,
+    build_frame_records,
+    build_projected_masks,
+    load_packed_masks,
+    load_and_resize_packed_masks,
+    load_surface_correspondence,
+    project_region_depth_aware,
+    project_surface_indices_depth_aware,
+    resize_binary_mask_from_frame_info,
+    resize_surface_index_map,
+    resolve_downloaded_video,
+    collate_scenefun3d_affordance,
+    unpack_packed_mask,
+)
+
+from .instance_targets import recover_native_instance_targets
+from .affordance_manifest_utils import (
+    AFFORDANCE_TEXT,
+    COMPACT_AFFORDANCE_MAPPING,
+    COMPACT_AFFORDANCE_TEXT,
+    affordance_text_rows,
+    balance_samples_by_class,
+    build_affordance_groups,
+    class_counts,
+    save_packed_masks,
+    stable_seed,
+)
+
+def build_affordance_dataset(data_root, split, manifest_path, **kwargs):
+    return SceneFun3DAffordanceDataset(
+        DataParser(data_root, split=split),
+        manifest_path=manifest_path,
+        split=split,
+        **kwargs,
+    )
+
+__all__ = [
+    "DataParser",
+    "LmdbAssetReader",
+    "LmdbAssetWriter",
+    "LmdbRef",
+    "SceneFun3DAffordanceDataset",
+    "recover_native_instance_targets",
+    "build_affordance_dataset",
+    "load_and_preprocess_frame_refs",
+    "lookup_pose",
+    "pose_enc_from_gt",
+    "relative_extrinsics_to_first",
+    "resize_depth_sequence_from_frame_infos",
+    "resize_intrinsics_from_frame_infos",
+    "scenefun3d_camera_to_world_to_extrinsics",
+    "audit_functional_annotations",
+    "build_frame_records",
+    "build_projected_masks",
+    "load_packed_masks",
+    "load_and_resize_packed_masks",
+    "load_surface_correspondence",
+    "project_region_depth_aware",
+    "project_surface_indices_depth_aware",
+    "resize_binary_mask_from_frame_info",
+    "resize_surface_index_map",
+    "resolve_downloaded_video",
+    "collate_scenefun3d_affordance",
+    "unpack_packed_mask",
+    "AFFORDANCE_TEXT",
+    "COMPACT_AFFORDANCE_MAPPING",
+    "COMPACT_AFFORDANCE_TEXT",
+    "affordance_text_rows",
+    "balance_samples_by_class",
+    "build_affordance_groups",
+    "class_counts",
+    "save_packed_masks",
+    "stable_seed",
+]

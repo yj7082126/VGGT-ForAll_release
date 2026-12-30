@@ -1,0 +1,14 @@
+Minimal Volt/Pointcept subset for VGGT-ForAll.
+Source: https://github.com/YilmazKadir/Volt
+Revision: 8dcd608a4d9e75e17005b85c65f8517f2cf9be50
+Copyright (c) 2026 Kadir Yilmaz. See LICENSE.
+
+Pointcept utilities and transforms credit Xiaoyang Wu and Yujia Zhang;
+configuration/registry utilities carry OpenMMLab notices where retained.
+Lovasz loss retains its source authorship and references.
+
+This subset retains the Volt backbone, decoder, DefaultSegmentorV2 wrapper,
+losses and SceneFun3D inference transforms. Package initializers, the batch
+container and standalone configuration loader are reduced to this workflow.
+Unrelated models, datasets, engines and CUDA extension sources are omitted.
+VGGT-ForAll adapters, verification and crop processing live in vggt_omega/volt.
