@@ -44,7 +44,7 @@ Instead, VGGT-∀ (pronounced as VGGT For All), takes uncalibrated RGB images, r
 - [x] Inference code.
 - [ ] Training, dataset preparation, and evaluation scripts.
 - [x] Public downloads for VGGT-∀ checkpoints.
-- [ ] Public downloads for VGGT-∀† checkpoints.
+- [x] Public downloads for VGGT-∀† checkpoints.
 
 ## Installation
 
@@ -71,7 +71,7 @@ Download the weights and place them at these paths:
 | --- | --- | --- |
 | VGGT-Ω backbone, 1B-512 | `checkpoints/vggt_omega_1b_512.pt` | [Hugging Face](https://huggingface.co/facebook/VGGT-Omega/blob/main/vggt_omega_1b_512.pt) — access approval required |
 | VGGT-∀ affordance decoder | `checkpoints/vggt_forall.pt` | [Google Drive](https://drive.google.com/file/d/1FAEY__-lmqcKPd336Bjtj9g6Vu26R0RU/view?usp=sharing) |
-| VGGT-∀† point-cloud refiner | `checkpoints/vggt_forall_dagger.pth` | Update scheduled... |
+| VGGT-∀† point-cloud refiner | `checkpoints/vggt_forall_dagger.pth` |  [Google Drive](https://drive.google.com/file/d/1FAEY__-lmqcKPd336Bjtj9g6Vu26R0RU/view?usp=sharing) |
 
 RGB-only inference uses the backbone and affordance decoder. † (pronounced as dagger) additionally needs the refiner weights
 and the [bundled Volt implementation](Volt).
